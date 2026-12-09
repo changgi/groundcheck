@@ -1,0 +1,16 @@
+{
+  "name": "groundcheck",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Groundcheck — AI 답변의 인용·근거 원문·수치·고유명사·핵심어·최신성·추적을 여덟 신호로 대조하는 정적 도구 (KO/EN, 전송 0)",
+  "license": "MIT",
+  "scripts": {
+    "test": "vitest run --pool=forks",
+    "e2e": "python3 scripts/e2e_check.py",
+    "check": "python3 harness/check.py"
+  },
+  "devDependencies": {
+    "vitest": "^2.1.9"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "groundcheck",
+  "short_name": "Groundcheck",
+  "description": "AI 답변의 인용·근거 원문·수치·고유명사·핵심어·최신성·추적을 판정하고 다시 볼 문장을 짚습니다.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6f3ea",
+  "theme_color": "#234b39",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

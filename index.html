@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Groundcheck — 이 답변은 무엇을 근거로 했나</title>
+<meta name="description" content="AI 답변의 문장마다 인용, 근거 원문, 어휘 지지, 수치·날짜, 고유명사, 핵심어, 근거 최신성, 추적 정보를 여덟 신호로 대조하고 근거 없는 문장을 행 번호로 짚어 줍니다. 대장은 브라우저를 떠나지 않습니다.">
+<link rel="canonical" href="https://changgi.github.io/groundcheck/">
+<meta name="theme-color" content="#f4f1e8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Groundcheck">
+<meta property="og:title" content="이 답변은 무엇을 근거로 했나">
+<meta property="og:description" content="인용·근거 원문·수치·고유명사·핵심어·최신성·추적을 여덟 신호로. 대장은 전송되지 않습니다.">
+<meta property="og:url" content="https://changgi.github.io/groundcheck/">
+<meta property="og:image" content="https://changgi.github.io/groundcheck/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Groundcheck 화면 — 문장별 점수와 여덟 신호 판정">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Groundcheck — 이 답변은 무엇을 근거로 했나">
+<meta name="twitter:description" content="원문에 없는 수치·기관명·날짜를 문장마다 짚습니다. 브라우저 안에서만.">
+<meta name="twitter:image" content="https://changgi.github.io/groundcheck/og.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="assets/app.css" as="style">
+<link rel="stylesheet" href="assets/app.css">
+<script src="i18n.js" data-base="ko" data-slot=".topbar__inner" data-ink="dark" defer></script>
+<style>
+  :focus-visible { outline: 2px solid #24523f; outline-offset: 2px; }
+  a, button, input, select, textarea, summary, [role="button"] { touch-action: manipulation; }
+  html { overflow-x: clip; }
+  #projects .legend li[data-k="watch"] i { background: #8a6410; }
+  #projects .legend li[data-k="tight"] i { background: #24523f; }
+</style>
+<script id="lang-boot">
+/* 언어를 첫 페인트 전에 정한다 — ?lang → localStorage → 시간대·브라우저 언어. */
+(function () {
+  try {
+    var p = new URLSearchParams(location.search).get('lang');
+    var s = null;
+    try { s = localStorage.getItem('i18n-lang'); } catch (e) {}
+    var l = (p === 'en' || p === 'ko') ? p : (s === 'en' || s === 'ko') ? s :
+      ((Intl.DateTimeFormat().resolvedOptions().timeZone === 'Asia/Seoul' ||
+        String(navigator.language || '').toLowerCase().indexOf('ko') === 0) ? 'ko' : 'en');
+    document.documentElement.lang = l;
+    document.documentElement.setAttribute('data-lang', l);
+    document.documentElement.setAttribute('data-i18n-source', (p === 'en' || p === 'ko') ? 'url' : (s ? 'stored' : 'auto'));
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+
+<a class="skip" href="#input">근거 대조표 넣기로 바로 가기</a>
+
+<header class="topbar">
+  <div class="wrap topbar__inner">
+    <a class="brand" href="./" aria-label="Groundcheck 홈">
+      <span class="brand__mark" aria-hidden="true">GC</span>
+      <span class="brand__name"><b>Groundcheck</b><span>AI 답변 근거 대조</span></span>
+    </a>
+    <nav class="topnav" aria-label="주요 섹션">
+      <a href="#input">대조표</a>
+      <a href="#scorecard">판정</a>
+      <a href="#projects">문장 목록</a>
+      <a href="#fixes">할 일</a>
+      <a href="#report">보고서</a>
+      <a href="#method">규칙</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero__grid">
+    <div>
+      <p class="eyebrow">One answer table, eight checks</p>
+      <h1 id="hero-title">이 답변은<br>무엇을 근거로 했나</h1>
+      <p class="lede">AI 답변의 문장마다 인용, 근거 원문, 어휘 지지, 수치·날짜, 고유명사, 핵심어, 근거 최신성, 추적 정보를 여덟 신호로 대조합니다. 원문에 없는 숫자, 바뀐 기관명, 근거가 오래된 문장, 인용 없이 단정한 문장을 행 번호로 짚고, 고칠 순서를 남깁니다. 대조표는 저장되지도 전송되지도 않습니다.</p>
+      <div class="cta-row">
+        <button class="btn" id="sample-bad" type="button">바로 대조하기</button>
+        <a class="btn ghost" href="#input">내 대조표 넣기</a>
+        <a class="btn ghost" href="#method">판정 규칙</a>
+      </div>
+      <ul class="proof">
+        <li><b>8</b><span>판정 신호</span></li>
+        <li><b>10</b><span>표본 문장</span></li>
+        <li><b>12</b><span>지적</span></li>
+        <li><b>0</b><span>전송</span></li>
+      </ul>
+    </div>
+
+    <div class="specimen" aria-label="표본 근거 대조표 판정 요약">
+      <div class="specimen__head">
+        <b>표본 · 한빛기록원 2026년 답변</b>
+        <span>10행 · 8열</span>
+      </div>
+      <div class="specimen__body">
+        <div class="specimen__best">
+          <span class="grade">C</span>
+          <span class="specimen__num">71.0</span>
+          <span class="specimen__unit">/ 100<br>지적 12건</span>
+        </div>
+        <ul class="axis-mini" aria-label="여덟 신호 가운데 넷">
+          <li data-on="0"><i></i>인용 표시</li>
+          <li data-on="0"><i></i>근거 원문</li>
+          <li data-on="0"><i></i>수치·날짜</li>
+          <li data-on="0"><i></i>고유명사</li>
+        </ul>
+        <table class="mini">
+          <thead><tr><th>문장</th><th>인용</th><th>수치</th></tr></thead>
+          <tbody>
+            <tr><td>심포지엄 날짜</td><td>[1]</td><td>27 ≠ 20</td></tr>
+            <tr><td>참석 인원</td><td>[2]</td><td>320 ≠ 230</td></tr>
+            <tr><td>예산 규모</td><td>없음</td><td>50 ≠ 30</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="specimen__foot"><span>인용 있음 <b>7/10</b></span><span>근거 있음 <b>9/10</b></span><span>지적 <b>12</b></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="input" class="sec" aria-labelledby="input-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">01 — 대조표</p>
+      <h2 id="input-title">답변과 근거를 나란히 넣으세요</h2>
+      <p class="sec__lede">머리글 한 줄과 답변 문장마다 한 줄이면 됩니다. 쉼표와 탭을 모두 받고, 엑셀에서 복사한 표를 붙여넣어도 됩니다. 인용에는 [1]·S1처럼 적고, 근거원문에는 그 문장이 기댄 원문을 그대로, 근거출처·근거일자에는 자료 ID와 날짜를 적습니다. 날짜는 2026-11-20처럼 적어 주세요. 대조표는 브라우저 안에서만 읽습니다.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <h3>AI 답변 근거 대조표</h3>
+        <span class="panel__note" id="input-status">—</span>
+      </div>
+      <div class="toolbar">
+        <label class="file"><input type="file" id="file-input" accept=".csv,.tsv,.txt,text/csv,text/plain"><span>대조표 파일 고르기</span></label>
+        <button class="btn small ghost" id="sample-bad-2" type="button">표본 — 손볼 곳이 많은 답변</button>
+        <button class="btn small ghost" id="sample-clean" type="button">표본 — 근거를 갖춘 답변</button>
+        <div class="toolbar__right">
+          <button class="btn small" id="run-btn" type="button">대조하기</button>
+          <button class="btn small ghost" id="clear-btn" type="button">비우기</button>
+        </div>
+      </div>
+      <label class="visually-hidden" for="doc-text">AI 답변 근거 대조표</label>
+      <textarea id="doc-text" cols="120" rows="14" spellcheck="false"></textarea>
+      <p class="hint" id="input-hint">머리글 예 — 주장ID, 답변문장, 인용, 근거원문, 근거출처, 근거일자, 답변일, 한계표시. 열 이름이 조금 달라도 알아보고, 없는 열은 건너뜁니다.</p>
+    </div>
+  </div>
+</section>
+
+<section id="scorecard" class="sec sec--alt" aria-labelledby="score-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">02 — 판정</p>
+      <h2 id="score-title">이 답변은 근거를 갖췄나</h2>
+      <p class="sec__lede">점수는 여덟 신호의 합입니다. 점수와 별도로, 이 도구가 보지 못하는 것(원문의 뜻을 비틀었는지, 근거 사이가 모순인지, 원문 자체가 틀렸는지)을 늘 함께 적습니다.</p>
+    </div>
+
+    <div class="score-grid">
+      <div class="panel score-panel">
+        <div class="panel__head"><h3>근거 충실도 점수</h3><span class="panel__note" id="score-note">—</span></div>
+        <div class="score-big">
+          <span class="grade grade--lg" id="grade">—</span>
+          <span class="score-num" id="score">—</span>
+          <span class="score-unit">/ 100</span>
+        </div>
+        <div class="gate" id="gate">—</div>
+        <ul class="counts">
+          <li><b id="c-high">0</b><span>높음</span></li>
+          <li><b id="c-med">0</b><span>보통</span></li>
+          <li><b id="c-low">0</b><span>낮음</span></li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <div class="panel__head"><h3>여덟 신호</h3><span class="panel__note" id="axes-note">—</span></div>
+        <div class="axes" id="axis-bars"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <h3>발견한 것</h3>
+        <div class="segmented" role="group" aria-label="심각도 필터">
+          <button class="seg" data-sev="all" aria-pressed="true" type="button">전체</button>
+          <button class="seg" data-sev="high" aria-pressed="false" type="button">높음</button>
+          <button class="seg" data-sev="med" aria-pressed="false" type="button">보통</button>
+          <button class="seg" data-sev="low" aria-pressed="false" type="button">낮음</button>
+        </div>
+      </div>
+      <ul class="findings" id="findings" aria-live="polite"></ul>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="sec" aria-labelledby="projects-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">03 — 문장</p>
+      <h2 id="projects-title">어느 문장부터 다시 볼까</h2>
+      <p class="sec__lede">막대 하나가 답변 문장 하나이고, 길이는 그 행의 점수입니다. 점수가 낮은 문장부터 근거를 고치면 답변 전체가 가장 빨리 올라갑니다. 90점 아래 행은 표시를 붙였습니다.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head"><h3>행별 점수</h3><span class="panel__note" id="map-note">—</span></div>
+      <div class="sbar" id="row-chart" aria-live="polite"></div>
+      <ul class="legend">
+        <li data-k="ok"><i></i>90점 이상</li>
+        <li data-k="watch"><i></i>75–90점</li>
+        <li data-k="tight"><i></i>75점 미만</li>
+      </ul>
+      <ul class="vc-kpis">
+        <li><b id="k-rows">0</b><span>문장 수</span></li>
+        <li><b id="k-avg">—</b><span>행 평균</span></li>
+        <li><b id="k-worst">—</b><span>가장 낮은 행</span></li>
+        <li><b id="k-flagged">—</b><span>90점 미만</span></li>
+      </ul>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <h3>인용·근거·수치</h3>
+        <div class="toolbar__right">
+          <div class="segmented" role="group" aria-label="문제 유형 필터">
+            <button class="seg2" data-code="all" aria-pressed="true" type="button">전체</button>
+            <button class="seg2" data-code="cite" aria-pressed="false" type="button">인용</button>
+            <button class="seg2" data-code="source" aria-pressed="false" type="button">근거</button>
+            <button class="seg2" data-code="number" aria-pressed="false" type="button">수치</button>
+          </div>
+          <span class="panel__note" id="ident-note">—</span>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table class="grid grid--tight" id="ident-table">
+          <thead><tr><th>문장</th><th>인용</th><th>근거</th><th>수치</th><th>판정</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="hint" id="ident-hint">—</p>
+    </div>
+  </div>
+</section>
+
+<section id="fixes" class="sec sec--alt" aria-labelledby="fixes-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">04 — 할 일</p>
+      <h2 id="fixes-title">이번에 고칠 세 가지</h2>
+      <p class="sec__lede">점수를 가장 많이 잃은 신호부터 정합니다. 고친 뒤 같은 대조표를 다시 넣어 점수와 지적 행 수가 어떻게 움직이는지 남기세요.</p>
+    </div>
+    <div class="fixes" id="fix-cards"></div>
+    <div class="panel">
+      <div class="panel__head"><h3>확인 목록</h3><span class="panel__note" id="fix-note">—</span></div>
+      <ol class="report" id="fix-list"></ol>
+    </div>
+  </div>
+</section>
+
+<section id="report" class="sec" aria-labelledby="report-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">05 — 보고서</p>
+      <h2 id="report-title">숫자에 조건을 붙여</h2>
+      <p class="sec__lede">문장마다 그 숫자가 나온 조건(문장 수, 적용한 규칙과 그 근거)을 함께 적습니다. 이 보고서는 답변의 참·거짓을 판정하지 않고, 사람이 다시 볼 문장과 근거를 정리할 뿐입니다.</p>
+    </div>
+    <div class="panel">
+      <ol class="report" id="report-body"></ol>
+      <div class="toolbar">
+        <button class="btn small ghost" id="copy-report" type="button">문장 복사</button>
+        <button class="btn small ghost" id="export-md" type="button">Markdown 저장</button>
+        <button class="btn small ghost" id="export-csv" type="button">CSV 저장</button>
+        <button class="btn small ghost" id="print-report" type="button">인쇄 · PDF</button>
+      </div>
+      <p class="hint" id="report-status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section id="method" class="sec sec--alt" aria-labelledby="method-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">06 — 규칙</p>
+      <h2 id="method-title">무엇을 세고, 무엇은 세지 않는가</h2>
+    </div>
+
+    <div class="method">
+      <div class="mcard">
+        <span class="mnum">RULE 1</span>
+        <h3>인용이 있다고 근거가 있는 것은 아니다</h3>
+        <p>각주 번호가 붙어 있어도 그 원문이 문장을 뒷받침하지 않으면 근거가 아닙니다. 이 도구는 문장과 근거 원문을 문자 2-gram으로 견주어 지지 정도를 보고, 원문에 없는 수치·날짜·기관명·핵심어를 따로 셉니다. 인용 표시와 근거 원문은 다른 신호입니다.</p>
+      </div>
+      <div class="mcard">
+        <span class="mnum">RULE 2</span>
+        <h3>환각은 대개 숫자와 이름에서 드러난다</h3>
+        <p>답변의 숫자는 원문에 같은 값이 있어야 하고, 기관명은 원문의 표기와 같아야 합니다. 320명과 230명, 27일과 20일처럼 한 글자 차이는 문장의 뜻을 바꿉니다. 근거가 365일을 넘게 오래되면 다시 확인할 신호로 셉니다.</p>
+      </div>
+      <div class="mcard">
+        <span class="mnum">RULE 3</span>
+        <h3>대조표는 남지 않는다</h3>
+        <p>붙여넣은 대조표는 브라우저 안에서만 읽고, 판정이 끝나면 아무것도 저장하지 않습니다. 내려받는 보고서·CSV는 사용자가 직접 저장할 때만 만들어집니다. 표본은 모두 가상 기관(한빛기록원)의 가상 답변이며, 실제 자료나 인물과 관계가 없습니다.</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1d3b34" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+      <p>이 도구는 글자를 대조합니다. 원문의 뜻을 비틀었는지, 두 근거가 서로 모순인지, 원문 자체가 틀렸는지는 판정하지 못합니다. 반대로 조사를 바꾸거나 말을 바꿔 쓴 정당한 요약은 약하게 볼 수 있습니다. 낮은 점수는 “틀렸다”가 아니라 “사람이 다시 보라”는 뜻입니다. 이 페이지는 사실 판정이나 법률 자문이 아닙니다.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <strong>Groundcheck</strong>
+        <p>AI 답변의 문장마다 인용, 근거 원문, 어휘 지지, 수치·날짜, 고유명사, 핵심어, 근거 최신성, 추적 정보를 여덟 신호로 대조하고 근거가 약한 문장을 짚는 정적 페이지입니다. 대조표를 저장하거나 어디로 보내지 않습니다.</p>
+      </div>
+      <nav class="foot-links" aria-label="바닥글 링크">
+        <a href="https://github.com/changgi/groundcheck">GitHub 저장소</a>
+        <a href="https://github.com/changgi/groundcheck/blob/main/README.md">사용 안내</a>
+        <a href="https://github.com/changgi/groundcheck/blob/main/LICENSE">MIT 라이선스</a>
+        <a href="#method">판정 기준</a>
+        <a href="https://changgi.archives.ai.kr/">만든 사람</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 송창기 · MIT License · 개인정보 처리 없음(no server)</span>
+      <span>버전 <code>v1.0.0</code> · 외부 CDN 0 · 정적 페이지</span>
+    </div>
+  </div>
+</footer>
+
+<noscript>
+  <p style="padding:16px;background:#e6efe9;color:#1d3b34">이 도구는 브라우저에서 문장을 대조합니다. JavaScript를 켜 주세요.</p>
+</noscript>
+
+<script type="module" src="assets/app.js?v=20261209a"></script>
+</body>
+</html>
